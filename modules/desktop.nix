@@ -1,44 +1,28 @@
 { pkgs, ... }:
 
 {
-  # Enable the X11 windowing system.
-  services.xserver = {
-    enable = true;
-    autoRepeatDelay = 200;
-    autoRepeatInterval = 35;
-    windowManager.qtile.enable = true;
-
-    # Use the highest refresh rate available at each monitor's current resolution.
-    displayManager.sessionCommands = ''
-      ${pkgs.xrandr}/bin/xrandr | ${pkgs.gawk}/bin/awk '
-        /^[^ ]/ { out = ($2 == "connected") ? $1 : "" }
-        out && /\*/ {
-          max = 0
-          for (i = 2; i <= NF; i++) if ($i + 0 > max + 0) max = $i
-          sub(/[*+]+$/, "", max)
-          print out, $1, max
-        }
-      ' | while read -r out mode rate; do
-        ${pkgs.xrandr}/bin/xrandr --output "$out" --mode "$mode" --rate "$rate"
-      done
-    '';
-  };
-
+  # Hyprland itself. It's configured per user in home/hyprland.nix.
+  programs.hyprland.enable = true;
   services.displayManager.ly.enable = true;
 
-  # Enable sound.
-  # services.pulseaudio.enable = true;
+  # Let hyprlock check your password. Without this you can't unlock the screen.
+  security.pam.services.hyprlock = { };
 
-  # Enable touchpad support (enabled default in most desktopManager).
-  # services.libinput.enable = true;
+  # Ask Electron and Chromium apps to run natively on Wayland.
+  environment.sessionVariables.NIXOS_OZONE_WL = "1";
+
+  # Sound, and screen sharing.
+  services.pipewire = {
+    enable = true;
+    alsa.enable = true;
+    pulse.enable = true;
+  };
 
   programs.firefox.enable = true;
 
-  environment.systemPackages = with pkgs; [
-    alacritty
-  ];
-
   fonts.packages = with pkgs; [
+    inter
     nerd-fonts.jetbrains-mono
+    noto-fonts-color-emoji
   ];
 }

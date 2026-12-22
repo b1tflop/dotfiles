@@ -1,6 +1,14 @@
 { config, pkgs, ... }:
 
 {
+	imports = [
+		./home/theme.nix
+		./home/hyprland.nix
+		./home/waybar.nix
+		./home/lock.nix
+		./home/apps.nix
+	];
+
 	home.username = "daniel";
 	home.homeDirectory = "/home/daniel";
 	home.stateVersion = "26.11";
