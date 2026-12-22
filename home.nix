@@ -38,7 +38,8 @@
         nil
         nixpkgs-fmt
         nodejs
-        pcmanfm	python3
+        pcmanfm	
+        python3
         qbittorrent
         ripgrep
         rustup
