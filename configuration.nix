@@ -24,4 +24,9 @@
   ];
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
+
+  # Temporary, until nixpkgs Zotero package is brought to date.
+  nixpkgs.config.permittedInsecurePackages = [
+  	"firefox-esr-140-bin-unwrapped-140.17.0esr"
+  ];
 }

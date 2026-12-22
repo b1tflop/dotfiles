@@ -7,6 +7,7 @@
 		./home/waybar.nix
 		./home/lock.nix
 		./home/apps.nix
+		./config/nvim
 	];
 
 	home.username = "daniel";
@@ -28,15 +29,19 @@
 	};
 
 	home.packages = with pkgs; [
-		neovim
-		ripgrep
-		gh
-		nil
-		nixpkgs-fmt
-		nodejs
-		gcc
-		fastfetch
-		mpv
-		qbittorrent
+		claude-code
+        fastfetch
+        gcc
+        gh
+        go
+        mpv
+        nil
+        nixpkgs-fmt
+        nodejs
+        pcmanfm	python3
+        qbittorrent
+        ripgrep
+        rustup
+        zotero
 	];
 }
