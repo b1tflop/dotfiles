@@ -36,5 +36,7 @@
 		nodejs
 		gcc
 		fastfetch
+		mpv
+		qbittorrent
 	];
 }
