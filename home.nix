@@ -29,6 +29,7 @@
 	};
 
 	home.packages = with pkgs; [
+        anki
 		claude-code
         fastfetch
         gcc
