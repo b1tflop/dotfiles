@@ -40,12 +40,14 @@
         nil
         nixpkgs-fmt
         nodejs
+        markdownlint-cli
         pcmanfm	
         python3
         qbittorrent
         ripgrep
         rustup
         satty
+        steam
         strawberry
         unzip
         zotero
