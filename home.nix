@@ -24,7 +24,7 @@
 		enable = true;
 		settings.user = {
 			name = "Daniel Doherty";
-			email = "21028098+drd00@users.noreply.github.com";
+			email = "21028098+b1tflop@users.noreply.github.com";
 		};
 	};
 
