@@ -187,3 +187,7 @@ hl.window_rule({
     },
     no_focus = true,
 })
+
+-- Printscreen
+hl.bind("Print", hl.dsp.exec_cmd("grimblast --freeze copy area"))
+hl.bind("SHIFT + Print", hl.dsp.exec_cmd("grimblast --freeze save area - | satty -f --copy-command wl-copy -o ~/Pictures/Screenshots/%Y%m%d_%H%M%S.png"))

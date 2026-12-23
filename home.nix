@@ -35,6 +35,7 @@
         gcc
         gh
         go
+        grimblast
         mpv
         nil
         nixpkgs-fmt
@@ -44,6 +45,9 @@
         qbittorrent
         ripgrep
         rustup
+        satty
+        strawberry
+        unzip
         zotero
 	];
 }
