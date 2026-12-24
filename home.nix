@@ -36,18 +36,19 @@
         gh
         go
         grimblast
+        imagemagick
         mpv
         nil
         nixpkgs-fmt
         nodejs
         markdownlint-cli
+        openssl
         pcmanfm	
         python3
         qbittorrent
         ripgrep
         rustup
         satty
-        steam
         strawberry
         unzip
         zotero
