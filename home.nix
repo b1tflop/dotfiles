@@ -30,8 +30,9 @@
 
 	home.packages = with pkgs; [
         anki
-		claude-code
+        claude-code
         fastfetch
+        ffmpeg
         gcc
         gh
         go
