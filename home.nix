@@ -30,6 +30,7 @@
 
 	home.packages = with pkgs; [
         anki
+        antigravity-cli
         claude-code
         fastfetch
         ffmpeg
