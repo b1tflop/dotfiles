@@ -53,6 +53,7 @@
         satty
         signal-desktop
         strawberry
+        unrar
         unzip
         zotero
 	];
