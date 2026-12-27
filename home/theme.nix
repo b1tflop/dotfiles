@@ -19,9 +19,8 @@
     };
   };
 
-  # What Firefox, Electron and GTK 4 apps check to choose dark mode.
-  dconf.settings."org/gnome/desktop/interface".color-scheme = "prefer-dark";
-
+  # gtk.colorScheme = "dark" also sets dconf's org/gnome/desktop/interface color-scheme
+  # to "prefer-dark" for Firefox, Electron, and GTK 4 apps.
   qt = {
     enable = true;
     platformTheme.name = "adwaita";

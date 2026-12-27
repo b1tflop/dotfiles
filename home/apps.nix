@@ -10,7 +10,10 @@ in
     enable = true;
     settings = {
       window = {
-        padding = { x = 12; y = 12; };
+        padding = {
+          x = 12;
+          y = 12;
+        };
         dynamic_padding = true;
         opacity = 0.95;
       };

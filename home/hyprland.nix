@@ -6,7 +6,13 @@ let
   # Select an area, then save it, copy it and show a notification.
   screenshot = pkgs.writeShellApplication {
     name = "screenshot";
-    runtimeInputs = with pkgs; [ coreutils grim slurp wl-clipboard libnotify ];
+    runtimeInputs = with pkgs; [
+      coreutils
+      grim
+      slurp
+      wl-clipboard
+      libnotify
+    ];
     text = ''
       dir="$HOME/Pictures/Screenshots"
       file="$dir/$(date +%Y-%m-%d_%H-%M-%S).png"
@@ -24,9 +30,30 @@ let
     '';
   };
 
+  screenshot-annotate = pkgs.writeShellApplication {
+    name = "screenshot-annotate";
+    runtimeInputs = with pkgs; [
+      coreutils
+      grimblast
+      satty
+      wl-clipboard
+    ];
+    text = ''
+      dir="$HOME/Pictures/Screenshots"
+      mkdir -p "$dir"
+      grimblast --freeze save area - \
+        | satty -f - --copy-command wl-copy -o "$dir/%Y%m%d_%H%M%S.png"
+    '';
+  };
+
   power-menu = pkgs.writeShellApplication {
     name = "power-menu";
-    runtimeInputs = with pkgs; [ coreutils fuzzel systemd ];
+    runtimeInputs = with pkgs; [
+      coreutils
+      fuzzel
+      hyprland
+      systemd
+    ];
     text = ''
       choice=$(printf '%s\n' Lock "Log out" Suspend Restart "Shut down" \
         | fuzzel --dmenu --lines 5 --width 20 --prompt "") || exit 0
@@ -43,7 +70,11 @@ let
 
   clipboard-menu = pkgs.writeShellApplication {
     name = "clipboard-menu";
-    runtimeInputs = with pkgs; [ cliphist fuzzel wl-clipboard ];
+    runtimeInputs = with pkgs; [
+      cliphist
+      fuzzel
+      wl-clipboard
+    ];
     text = ''
       entry=$(cliphist list | fuzzel --dmenu --width 60 --prompt "") || exit 0
       printf '%s' "$entry" | cliphist decode | wl-copy
@@ -87,8 +118,11 @@ in
 
   home.packages = [
     screenshot
+    screenshot-annotate
     power-menu
     clipboard-menu
+    pkgs.grimblast
+    pkgs.satty
     pkgs.wl-clipboard
     pkgs.playerctl
   ];

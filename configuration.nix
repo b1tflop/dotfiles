@@ -8,25 +8,40 @@
   # Set your time zone.
   time.timeZone = "Europe/Dublin";
 
-  # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.daniel = {
     isNormalUser = true;
-    extraGroups = [ "wheel" ]; # Enable ‘sudo’ for the user.
-    packages = with pkgs; [
-      tree
+    extraGroups = [
+      "networkmanager"
+      "wheel"
     ];
   };
 
   environment.systemPackages = with pkgs; [
-    vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
     git
+    vim
     wget
   ];
 
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix = {
+    channel.enable = false;
+    settings.experimental-features = [
+      "nix-command"
+      "flakes"
+    ];
+    optimise.automatic = true;
+    gc = {
+      automatic = true;
+      dates = "weekly";
+      options = "--delete-older-than 30d";
+    };
+  };
 
-  # Temporary, until nixpkgs Zotero package is brought to date.
-  nixpkgs.config.permittedInsecurePackages = [
-  	"firefox-esr-140-bin-unwrapped-140.17.0esr"
-  ];
+  nixpkgs.config = {
+    allowUnfree = true;
+
+    # Temporary, until nixpkgs Zotero package is brought to date.
+    permittedInsecurePackages = [
+      "firefox-esr-140-bin-unwrapped-140.17.0esr"
+    ];
+  };
 }

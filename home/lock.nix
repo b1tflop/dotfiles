@@ -1,5 +1,10 @@
 # Lock screen, and what happens when you walk away.
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   palette = import ./palette.nix;

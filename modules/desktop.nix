@@ -12,6 +12,7 @@
   environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
   # Sound, and screen sharing.
+  security.rtkit.enable = true;
   services.pipewire = {
     enable = true;
     alsa.enable = true;

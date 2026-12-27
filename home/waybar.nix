@@ -16,7 +16,11 @@ in
 
       modules-left = [ "hyprland/workspaces" ];
       modules-center = [ "clock" ];
-      modules-right = [ "tray" "pulseaudio" "network" ];
+      modules-right = [
+        "tray"
+        "pulseaudio"
+        "network"
+      ];
 
       clock = {
         format = "{:%a %d %b  %H:%M}";
@@ -29,7 +33,10 @@ in
       pulseaudio = {
         format = "{icon}  {volume}%";
         format-muted = "  muted";
-        format-icons.default = [ "" "" ];
+        format-icons.default = [
+          ""
+          ""
+        ];
         on-click = lib.getExe pkgs.pwvucontrol;
       };
 

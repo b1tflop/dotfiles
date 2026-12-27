@@ -110,7 +110,9 @@ hl.bind(mod .. " + CTRL + R", hl.dsp.reload_config())
 
 -- Screenshots
 run(mod .. " + SHIFT + S", "screenshot area")
-run("Print",               "screenshot screen")
+run(mod .. " + Print",     "screenshot screen")
+run("Print",               "grimblast --freeze copy area")
+run("SHIFT + Print",       "screenshot-annotate")
 
 -- Windows
 hl.bind(mod .. " + W", hl.dsp.window.close())
@@ -187,7 +189,3 @@ hl.window_rule({
     },
     no_focus = true,
 })
-
--- Printscreen
-hl.bind("Print", hl.dsp.exec_cmd("grimblast --freeze copy area"))
-hl.bind("SHIFT + Print", hl.dsp.exec_cmd("grimblast --freeze save area - | satty -f --copy-command wl-copy -o ~/Pictures/Screenshots/%Y%m%d_%H%M%S.png"))
