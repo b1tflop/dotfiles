@@ -76,7 +76,7 @@ in
       wallpaper = [
         {
           monitor = ""; # all monitors
-          path = "${./wallpapers/wallpaper.jpg}";
+          path = "${./wallpapers/wallpaper.png}";
         }
       ];
     };

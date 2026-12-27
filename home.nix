@@ -51,6 +51,7 @@
         ripgrep
         rustup
         satty
+        signal-desktop
         strawberry
         unzip
         zotero
