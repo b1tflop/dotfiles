@@ -44,6 +44,8 @@
     nil
     nixfmt
     nodejs
+    mermaid-cli
+    obs-studio
     openssl
     pcmanfm
     python3
