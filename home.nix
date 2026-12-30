@@ -48,13 +48,13 @@
     obs-studio
     openssl
     pcmanfm
+    protonmail-desktop
     python3
     qbittorrent
     ripgrep
     rustup
     signal-desktop
     slack
-    steam
     strawberry
     tree
     unrar
