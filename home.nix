@@ -53,6 +53,8 @@
     ripgrep
     rustup
     signal-desktop
+    slack
+    steam
     strawberry
     tree
     unrar
