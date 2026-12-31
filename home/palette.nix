@@ -1,4 +1,4 @@
-# Catppuccin Mocha. Every colour in the desktop comes from here.
+# Catppuccin Mocha colour palette.
 {
   crust = "11111b";
   base = "1e1e2e";

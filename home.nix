@@ -2,11 +2,8 @@
 
 {
   imports = [
-    ./home/theme.nix
-    ./home/hyprland.nix
-    ./home/waybar.nix
-    ./home/lock.nix
     ./home/apps.nix
+    ./home/plasma.nix
     ./config/nvim
   ];
 
@@ -47,7 +44,6 @@
     mermaid-cli
     obs-studio
     openssl
-    pcmanfm
     protonmail-desktop
     python3
     qbittorrent
@@ -59,6 +55,7 @@
     tree
     unrar
     unzip
+    wl-clipboard
     zotero
   ];
 }

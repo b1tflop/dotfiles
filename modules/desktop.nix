@@ -1,12 +1,9 @@
 { pkgs, ... }:
 
 {
-  # Hyprland itself. It's configured per user in home/hyprland.nix.
-  programs.hyprland.enable = true;
-  services.displayManager.ly.enable = true;
-
-  # Let hyprlock check your password. Without this you can't unlock the screen.
-  security.pam.services.hyprlock = { };
+  # KDE Plasma 6 (Wayland) and its native Wayland login manager.
+  services.desktopManager.plasma6.enable = true;
+  services.displayManager.plasma-login-manager.enable = true;
 
   # Ask Electron and Chromium apps to run natively on Wayland.
   environment.sessionVariables.NIXOS_OZONE_WL = "1";
